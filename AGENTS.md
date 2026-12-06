@@ -37,6 +37,7 @@ frontend/
   src/stores/auth.js    Pinia auth store
   src/api/client.js     Axios instance (base URL from VITE_API_URL)
   tests/                Vitest + @vue/test-utils tests
+mcp-server/             MCP server that lets the agent use the app through the REST API (own README)
 docs/                   project documentation (Slovenian)
 .github/workflows/      CI/CD pipeline (lint, build, test, deploy)
 ```
@@ -107,3 +108,5 @@ After a UI change, also check the page in the browser: lint and tests do not cat
 
 - `postgres` – read-only SQL access to the local development database. Needs the `DATABASE_URL` environment variable (same value as in `backend/.env`) set in the shell before starting the agent, and a one-time approval of the project MCP server by the user. Use it to inspect data, never to change it.
 - Table and column names are camelCase and must be quoted in SQL, e.g. `SELECT "firstName" FROM "User"`. Dates in `WorkoutLog."performedOn"` are calendar dates (UTC midnight).
+- `reptrack` – the app itself through its REST API (`mcp-server/`): tools `list_clients`, `list_exercises`, `create_draft_plan`, `publish_plan`, resource `reptrack://data-model`. Needs `npm ci` in `mcp-server/`, a running backend and the agent account credentials in `REPTRACK_EMAIL` / `REPTRACK_PASSWORD` (see `mcp-server/README.md`). Publish a plan only when the user asked for it.
+- When the backend API changes, update the matching tool and `mcp-server/resources/data-model.md`.

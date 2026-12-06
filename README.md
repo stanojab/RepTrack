@@ -193,6 +193,7 @@ The project is prepared for work with the coding agent **Claude Code**.
 | [`.claude/skills/add-vue-component/`](.claude/skills/add-vue-component/SKILL.md) | Skill: adding a frontend page or component |
 | [`.mcp.json`](.mcp.json) | MCP server `postgres` (read-only access to the local database, connection from `DATABASE_URL`) |
 | [`docs/specs/`](docs/specs/) | Specifications, plans and tasks of features developed with the agent |
+| [`mcp-server/`](mcp-server/README.md) | Our own MCP server `reptrack` (in `.mcp.json`) through which the agent uses the app via the REST API |
 
 ## Documentation
 
