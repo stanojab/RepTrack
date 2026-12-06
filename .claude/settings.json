@@ -1,0 +1,47 @@
+{
+  "$schema": "https://json.schemastore.org/claude-code-settings.json",
+  "permissions": {
+    "allow": [
+      "Bash(npm run lint)",
+      "Bash(npm test)",
+      "Bash(npm run test:coverage)",
+      "Bash(npm run build)"
+    ],
+    "ask": [
+      "Edit(backend/prisma/schema.prisma)",
+      "Edit(backend/prisma/migrations/**)",
+      "Edit(.github/workflows/**)",
+      "Edit(**/.env.example)",
+      "Edit(docker-compose.yml)",
+      "Edit(backend/Dockerfile)",
+      "Edit(.claude/settings.json)",
+      "Edit(.mcp.json)",
+      "Bash(git push:*)"
+    ],
+    "deny": [
+      "Read(**/.env)",
+      "Edit(**/.env)",
+      "Read(**/*.pem)",
+      "Read(**/*.key)",
+      "Bash(rm -rf:*)",
+      "Bash(git push --force:*)",
+      "Bash(git push -f:*)",
+      "Bash(git reset --hard:*)",
+      "Bash(npx prisma migrate reset:*)",
+      "Bash(docker compose down -v:*)"
+    ]
+  },
+  "hooks": {
+    "PostToolUse": [
+      {
+        "matcher": "Edit|Write|MultiEdit",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node \"$CLAUDE_PROJECT_DIR/.claude/hooks/lint-changed.mjs\""
+          }
+        ]
+      }
+    ]
+  }
+}
