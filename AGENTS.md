@@ -99,6 +99,9 @@ After every file edit, `.claude/hooks/lint-changed.mjs` runs `eslint --fix` on t
 
 - `add-api-endpoint` – adding a new backend REST endpoint (route, service, tests).
 - `write-tests` – writing backend and frontend tests by the project conventions.
+- `add-vue-component` – adding a frontend page or component (API calls in views, props/events in components, global styles).
+
+After a UI change, also check the page in the browser: lint and tests do not catch layout problems.
 
 ## MCP (`.mcp.json`)
 
