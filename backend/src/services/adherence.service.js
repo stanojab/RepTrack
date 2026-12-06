@@ -3,7 +3,7 @@ import prisma from '../db.js';
 const DAY_MS = 24 * 60 * 60 * 1000;
 
 // Today's date (server's local calendar day) as a UTC midnight date, like WorkoutLog.performedOn
-function today() {
+export function today() {
   return new Date(`${new Date().toLocaleDateString('en-CA')}T00:00:00Z`);
 }
 
