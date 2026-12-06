@@ -122,6 +122,45 @@ async function getOwnPlan(trainerId, planId) {
   return plan;
 }
 
+// US-13: the content of a loaded plan (with PLAN_INCLUDE) as data for a new copy, in the same order
+export function planToCopyData(plan) {
+  return {
+    title: `${plan.title} (copy)`,
+    goal: plan.goal,
+    days: plan.days.map((day) => ({
+      name: day.name,
+      exercises: day.exercises.map((pe) => ({
+        exerciseId: pe.exercise.id,
+        targetSets: pe.targetSets,
+        targetReps: pe.targetReps,
+        targetWeightKg: pe.targetWeightKg === null ? null : Number(pe.targetWeightKg),
+        note: pe.note,
+      })),
+    })),
+  };
+}
+
+// US-13: copy any plan of the trainer (whatever its status) as a new draft for one of their clients.
+// The original plan is only read, never changed.
+export async function copyPlan(trainerId, planId, clientId) {
+  const original = await getOwnPlan(trainerId, planId);
+  const client = await assertOwnClient(trainerId, clientId);
+  const copy = planToCopyData(original);
+
+  const plan = await prisma.trainingPlan.create({
+    data: {
+      clientId: client.id,
+      trainerId,
+      title: copy.title,
+      goal: copy.goal,
+      status: 'Draft',
+      days: daysCreateData(copy.days),
+    },
+    include: PLAN_INCLUDE,
+  });
+  return formatPlan(plan);
+}
+
 export async function createPlan(trainerId, input) {
   const client = await assertOwnClient(trainerId, input.clientId);
   const data = await validatePlanInput(input);

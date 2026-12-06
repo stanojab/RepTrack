@@ -190,6 +190,7 @@ The project is prepared for work with the coding agent **Claude Code**.
 | [`.claude/hooks/lint-changed.mjs`](.claude/hooks/lint-changed.mjs) | Hook that runs `eslint --fix` on every edited `.js`/`.vue` file and reports remaining errors to the agent |
 | [`.claude/skills/add-api-endpoint/`](.claude/skills/add-api-endpoint/SKILL.md) | Skill: adding a new backend REST endpoint |
 | [`.claude/skills/write-tests/`](.claude/skills/write-tests/SKILL.md) | Skill: writing backend and frontend tests |
+| [`.claude/skills/add-vue-component/`](.claude/skills/add-vue-component/SKILL.md) | Skill: adding a frontend page or component |
 | [`.mcp.json`](.mcp.json) | MCP server `postgres` (read-only access to the local database, connection from `DATABASE_URL`) |
 | [`docs/specs/`](docs/specs/) | Specifications, plans and tasks of features developed with the agent |
 | [`mcp-server/`](mcp-server/README.md) | Our own MCP server `reptrack` (in `.mcp.json`) through which the agent uses the app via the REST API |
