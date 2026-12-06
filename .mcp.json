@@ -3,6 +3,15 @@
     "postgres": {
       "command": "npx",
       "args": ["-y", "@modelcontextprotocol/server-postgres", "${DATABASE_URL}"]
+    },
+    "reptrack": {
+      "command": "node",
+      "args": ["mcp-server/src/index.js"],
+      "env": {
+        "REPTRACK_API_URL": "${REPTRACK_API_URL:-http://localhost:3000}",
+        "REPTRACK_EMAIL": "${REPTRACK_EMAIL}",
+        "REPTRACK_PASSWORD": "${REPTRACK_PASSWORD}"
+      }
     }
   }
 }
