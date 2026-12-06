@@ -25,6 +25,24 @@ async function main() {
   await user('eva@reptrack.test', 'Eva', 'Kos', 'Client', ana.id);
   await user('nina@reptrack.test', 'Nina', 'Krajnc', 'Client', luka.id);
 
+  // Separate trainer account for the MCP server (coding agent) with one client of its own.
+  // Created only when its credentials are set in the environment; they are never stored in the repository.
+  if (process.env.AGENT_EMAIL && process.env.AGENT_PASSWORD) {
+    const agentHash = await bcrypt.hash(process.env.AGENT_PASSWORD, 10);
+    const agent = await prisma.user.upsert({
+      where: { email: process.env.AGENT_EMAIL },
+      update: { passwordHash: agentHash },
+      create: {
+        email: process.env.AGENT_EMAIL,
+        firstName: 'RepTrack',
+        lastName: 'Agent',
+        role: 'Trainer',
+        passwordHash: agentHash,
+      },
+    });
+    await user('tina@reptrack.test', 'Tina', 'Vidmar', 'Client', agent.id);
+  }
+
   const exercises = [
     ['Bench press', 'Chest', 'Lie on a bench and press the barbell up from the chest.'],
     ['Push-up', 'Chest', 'Bodyweight press from the floor.'],
