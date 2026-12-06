@@ -168,6 +168,31 @@ The pipeline is defined in [`.github/workflows/ci-cd.yml`](.github/workflows/ci-
 
 The frontend gets the backend address from the `VITE_API_URL` variable at build time. The Render deploy hook is stored as the `RENDER_DEPLOY_HOOK_URL` secret of the `production` environment; the database URL and the JWT secret are environment variables of the Render service.
 
+## Agentno programiranje
+
+The project is prepared for work with the coding agent **Claude Code**.
+
+### Running the agent
+
+1. Install Claude Code: `npm install -g @anthropic-ai/claude-code` and log in.
+2. Start the database (`docker compose up -d db`) and set the `DATABASE_URL` environment variable for the MCP server (the same value as in `backend/.env`):
+   - macOS, Linux or Git Bash: `export DATABASE_URL="postgresql://reptrack:reptrack@localhost:5433/reptrack?schema=public"`
+   - Windows PowerShell: `$env:DATABASE_URL = "postgresql://reptrack:reptrack@localhost:5433/reptrack?schema=public"`
+3. In the project folder run `claude` and approve the project MCP server `postgres` when asked.
+
+### Files for the agent
+
+| File | Purpose |
+|---|---|
+| [`AGENTS.md`](AGENTS.md) | Main instructions: commands, project structure, where the documentation is, conventions, rules before finishing a change, protected files and security restrictions |
+| [`CLAUDE.md`](CLAUDE.md) | Loads `AGENTS.md` into Claude Code (`@AGENTS.md`) |
+| [`.claude/settings.json`](.claude/settings.json) | Permissions (denied access to `.env` and keys, denied dangerous commands, confirmation for protected files) and the lint hook |
+| [`.claude/hooks/lint-changed.mjs`](.claude/hooks/lint-changed.mjs) | Hook that runs `eslint --fix` on every edited `.js`/`.vue` file and reports remaining errors to the agent |
+| [`.claude/skills/add-api-endpoint/`](.claude/skills/add-api-endpoint/SKILL.md) | Skill: adding a new backend REST endpoint |
+| [`.claude/skills/write-tests/`](.claude/skills/write-tests/SKILL.md) | Skill: writing backend and frontend tests |
+| [`.mcp.json`](.mcp.json) | MCP server `postgres` (read-only access to the local database, connection from `DATABASE_URL`) |
+| [`docs/specs/`](docs/specs/) | Specifications, plans and tasks of features developed with the agent |
+
 ## Documentation
 
 - [Solution concept](docs/01-zasnova-resitve.md)
