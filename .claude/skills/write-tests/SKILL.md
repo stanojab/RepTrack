@@ -34,6 +34,10 @@ beforeEach(() => findMany.mockReset());
 
 Prefer testing the exported pure functions (calculations, validation); mock Prisma only where the query result matters.
 
+- Never depend on the real current date: pass a fixed date (e.g. `new Date('2026-12-06T00:00:00Z')`) to functions that take `today`.
+- Test limits on both sides (e.g. exactly 7 days and 8 days) and the "no data" case (`null`).
+- Check the `where` of a mocked query (`findMany.mock.calls[0][0].where`) to prove that users see only their own data.
+
 ## Backend: API endpoints
 
 Use supertest on the Express app (no server is started) and sign tokens with the test secret (`JWT_SECRET=test-secret` is set in `vitest.config.js`):

@@ -17,6 +17,9 @@ The backend is layered (ADR 0003): **route → service → Prisma**. Business ru
    - Query with `prisma` from `../db.js`. Always filter by the logged-in user (e.g. `trainerId`, `clientId`) so users see only their own data.
    - Throw `new HttpError(status, message)` from `../utils/httpError.js` for expected errors: 400 invalid input, 403 not yours, 404 not found, 409 wrong state.
    - Return plain objects; convert Prisma decimals with `Number()` and dates to `YYYY-MM-DD` with `.toISOString().slice(0, 10)` where the frontend shows dates.
+   - Functions that depend on the current date take `today` as a parameter (default `today()` from `adherence.service.js`), so tests can pass a fixed date.
+   - When sorting values that can be `null`, handle `null` explicitly in the comparator (a comparator must never return `NaN`).
+   - For "latest/most per user" values use one `groupBy` query instead of a query per user.
 
 3. **Route** – in `backend/src/routes/<area>.routes.js`:
    ```js
