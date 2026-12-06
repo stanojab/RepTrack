@@ -102,4 +102,5 @@ After every file edit, `.claude/hooks/lint-changed.mjs` runs `eslint --fix` on t
 
 ## MCP (`.mcp.json`)
 
-- `postgres` – read-only SQL access to the local development database. Needs the `DATABASE_URL` environment variable (same value as in `backend/.env`). Use it to inspect data, never to change it.
+- `postgres` – read-only SQL access to the local development database. Needs the `DATABASE_URL` environment variable (same value as in `backend/.env`) set in the shell before starting the agent, and a one-time approval of the project MCP server by the user. Use it to inspect data, never to change it.
+- Table and column names are camelCase and must be quoted in SQL, e.g. `SELECT "firstName" FROM "User"`. Dates in `WorkoutLog."performedOn"` are calendar dates (UTC midnight).
